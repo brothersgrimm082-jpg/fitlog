@@ -21,7 +21,6 @@
       color: #1e293b;
       -webkit-tap-highlight-color: transparent;
     }
-    /* スクロールバー非表示（横スクロール定番メニュー用） */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -29,7 +28,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* リングプログレスアニメーション */
     .progress-ring-circle {
       transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
       transform: rotate(-90deg);
@@ -54,20 +52,20 @@
 
       <!-- 日付切り替えコントロール -->
       <div class="flex items-center bg-slate-100 rounded-xl p-1">
-        <button onclick="changeDate(-1)" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-600 hover:bg-white hover:shadow-xs transition">
+        <button type="button" onclick="changeDate(-1)" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-600 hover:bg-white hover:shadow-xs transition">
           <i class="fa-solid fa-chevron-left text-xs"></i>
         </button>
-        <button onclick="resetToToday()" id="current-date-label" class="px-2.5 text-xs font-bold text-slate-700">
+        <button type="button" onclick="resetToToday()" id="current-date-label" class="px-2.5 text-xs font-bold text-slate-700">
           今日
         </button>
-        <button onclick="changeDate(1)" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-600 hover:bg-white hover:shadow-xs transition">
+        <button type="button" onclick="changeDate(1)" class="w-7 h-7 flex items-center justify-center rounded-lg text-slate-600 hover:bg-white hover:shadow-xs transition">
           <i class="fa-solid fa-chevron-right text-xs"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- トースト通知（alert代替） -->
+  <!-- トースト通知 -->
   <div id="toast-message" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2 w-11/12 max-w-sm">
     <div id="toast-inner" class="bg-slate-800 text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5">
       <i id="toast-icon" class="fa-solid fa-circle-check text-teal-400 text-sm"></i>
@@ -155,7 +153,6 @@
 
         <!-- 脂質・炭水化物 -->
         <div class="grid grid-cols-2 gap-3 pt-1">
-          <!-- 脂質 (F) -->
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5">
             <div class="flex justify-between text-[11px]">
               <span class="font-bold text-slate-600">脂質 (F)</span>
@@ -165,7 +162,6 @@
               <div id="pfc-f-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
-          <!-- 炭水化物 (C) -->
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1.5">
             <div class="flex justify-between text-[11px]">
               <span class="font-bold text-slate-600">炭水化物 (C)</span>
@@ -193,7 +189,6 @@
           </span>
         </div>
 
-        <!-- 入力フォーム -->
         <div class="grid grid-cols-5 gap-2 items-end">
           <div class="col-span-2">
             <label class="block text-[10px] font-semibold text-slate-500 mb-1">体重 (kg)</label>
@@ -203,12 +198,11 @@
             <label class="block text-[10px] font-semibold text-slate-500 mb-1">体脂肪率 (%)</label>
             <input type="number" step="0.1" id="input-bodyfat" placeholder="24.2" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-800 focus:outline-none focus:border-teal-500">
           </div>
-          <button onclick="saveBodyMetric()" class="col-span-1 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-bold text-xs py-2.5 rounded-xl shadow-xs transition flex items-center justify-center">
+          <button type="button" onclick="saveBodyMetric()" class="col-span-1 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-bold text-xs py-2.5 rounded-xl shadow-xs transition flex items-center justify-center">
             記録
           </button>
         </div>
 
-        <!-- 推移チャート -->
         <div class="pt-1 h-44 w-full">
           <canvas id="bodyChart"></canvas>
         </div>
@@ -216,11 +210,11 @@
 
       <!-- クイックアクションボタン -->
       <div class="grid grid-cols-2 gap-3">
-        <button onclick="switchTab('meals')" class="bg-gradient-to-r from-teal-500 to-emerald-600 text-white p-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2 font-bold text-xs active:scale-95 transition">
+        <button type="button" onclick="switchTab('meals')" class="bg-gradient-to-r from-teal-500 to-emerald-600 text-white p-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2 font-bold text-xs active:scale-95 transition">
           <i class="fa-solid fa-camera text-base"></i>
           写真で食事を記録
         </button>
-        <button onclick="switchTab('workouts')" class="bg-white border border-slate-200 text-slate-700 p-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2 font-bold text-xs active:scale-95 transition">
+        <button type="button" onclick="switchTab('workouts')" class="bg-white border border-slate-200 text-slate-700 p-3.5 rounded-2xl shadow-sm flex items-center justify-center gap-2 font-bold text-xs active:scale-95 transition">
           <i class="fa-solid fa-dumbbell text-teal-600 text-base"></i>
           筋トレ・運動を記録
         </button>
@@ -242,7 +236,7 @@
             </span>
             食事の写真からAIカロリー解析
           </h2>
-          <button onclick="switchTab('settings')" id="ai-status-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 flex items-center gap-1 hover:bg-amber-100 transition">
+          <button type="button" onclick="switchTab('settings')" id="ai-status-badge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 flex items-center gap-1 hover:bg-amber-100 transition">
             <i class="fa-solid fa-key text-[9px]"></i>
             <span>APIキー未設定</span>
           </button>
@@ -254,7 +248,7 @@
             <p class="font-bold"><i class="fa-solid fa-circle-info mr-1"></i>本物の写真解析を使うには設定が必要です</p>
             <p class="text-[10px] text-amber-700 leading-relaxed">「目標・設定」タブで無料のGemini APIキーを登録すると、写真から実際の料理・食材を精密に読み取ります。</p>
           </div>
-          <button onclick="switchTab('settings')" class="shrink-0 bg-amber-600 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg hover:bg-amber-700 transition">
+          <button type="button" onclick="switchTab('settings')" class="shrink-0 bg-amber-600 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg hover:bg-amber-700 transition">
             設定へ
           </button>
         </div>
@@ -286,7 +280,7 @@
         </div>
 
         <!-- 解析実行ボタン -->
-        <button id="analyze-photo-btn" onclick="analyzeMealPhotoWithAI()" class="w-full bg-gradient-to-r from-indigo-600 to-teal-600 hover:opacity-95 disabled:opacity-50 text-white font-bold text-xs py-3 rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
+        <button type="button" id="analyze-photo-btn" onclick="analyzeMealPhotoWithAI()" class="w-full bg-gradient-to-r from-indigo-600 to-teal-600 hover:opacity-95 disabled:opacity-50 text-white font-bold text-xs py-3 rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
           <i class="fa-solid fa-sparkles"></i>
           <span>AIで写真を精密解析する</span>
         </button>
@@ -313,9 +307,7 @@
             </span>
             <span class="text-[10px] font-normal text-teal-600">×で不要な品目を除外可</span>
           </div>
-          <div id="ai-items-breakdown" class="space-y-1 text-[11px] bg-white/80 rounded-lg p-2.5 border border-teal-100/80">
-            <!-- JSで品目ごとの内訳を表示 -->
-          </div>
+          <div id="ai-items-breakdown" class="space-y-1 text-[11px] bg-white/80 rounded-lg p-2.5 border border-teal-100/80"></div>
           <p id="ai-advice-text" class="text-[11px] leading-relaxed text-teal-800"></p>
         </div>
       </div>
@@ -341,7 +333,7 @@
           <button type="button" onclick="cancelMealEdit()" class="text-[11px] font-bold underline hover:text-indigo-900">キャンセル</button>
         </div>
 
-        <!-- オフライン食品辞書クイック検索（手動入力サポート） -->
+        <!-- オフライン食品辞書クイック検索 -->
         <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[10px] font-bold text-slate-500 flex items-center gap-1">
@@ -350,9 +342,7 @@
             </span>
           </div>
           <input type="text" id="food-dict-search" oninput="renderFoodDictResults()" placeholder="食品を検索（例：白米、鮭、鶏むね、納豆、味噌汁、卵）" class="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-teal-500">
-          <div id="food-dict-results" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <!-- JSで候補チップを表示 -->
-          </div>
+          <div id="food-dict-results" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
         </div>
 
         <div>
@@ -398,10 +388,10 @@
         </div>
 
         <div class="flex gap-2 pt-1">
-          <button id="submit-meal-btn" onclick="addMealRecord()" class="flex-1 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">
+          <button type="button" id="submit-meal-btn" onclick="addMealRecord()" class="flex-1 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">
             この内容で食事を記録する
           </button>
-          <button onclick="saveCurrentToPresets()" title="定番メニューに登録" class="px-3.5 bg-amber-50 hover:bg-amber-100 text-amber-600 border border-amber-200 rounded-xl text-xs font-bold transition flex items-center justify-center">
+          <button type="button" onclick="saveCurrentToPresets()" title="定番メニューに登録" class="px-3.5 bg-amber-50 hover:bg-amber-100 text-amber-600 border border-amber-200 rounded-xl text-xs font-bold transition flex items-center justify-center">
             <i class="fa-regular fa-star"></i>
           </button>
         </div>
@@ -413,9 +403,7 @@
           <h3 class="text-xs font-bold text-slate-600">ワンタップ定番メニュー</h3>
           <span class="text-[10px] text-slate-400">タップで即追加</span>
         </div>
-        <div id="preset-meals-list" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-          <!-- JSで動的生成 -->
-        </div>
+        <div id="preset-meals-list" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
       <!-- 今日の食事履歴リスト -->
@@ -424,9 +412,7 @@
           <h3 class="text-sm font-bold text-slate-700">本日の食事履歴</h3>
           <span id="meal-list-total" class="text-xs font-bold text-teal-600">合計 0 kcal</span>
         </div>
-        <div id="meal-history-list" class="space-y-2.5">
-          <!-- JSで動的生成 -->
-        </div>
+        <div id="meal-history-list" class="space-y-2.5"></div>
       </div>
 
     </section>
@@ -447,7 +433,6 @@
         </div>
 
         <div class="space-y-3">
-          <!-- 種目選択 -->
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">種目を選択</label>
             <select id="workout-type" onchange="handleWorkoutTypeChange()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-teal-500">
@@ -503,7 +488,7 @@
             </select>
           </div>
 
-          <!-- ターゲット部位選択（自動選択＆手動変更可能） -->
+          <!-- ターゲット部位選択 -->
           <div>
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">鍛える部位（自動セット・変更可）</label>
             <div id="target-part-selector" class="flex flex-wrap gap-1.5">
@@ -518,13 +503,13 @@
             <input type="hidden" id="workout-part" value="脚・お尻">
           </div>
 
-          <!-- 自由入力欄（その他選択時） -->
+          <!-- 自由入力欄 -->
           <div id="custom-workout-name-box" class="hidden">
             <label class="block text-[11px] font-semibold text-slate-500 mb-1">運動・種目名</label>
             <input type="text" id="custom-workout-name" placeholder="例：水泳、ボクササイズなど" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800">
           </div>
 
-          <!-- 筋トレ用パラメータ（重量・回数・セット） -->
+          <!-- 筋トレ用パラメータ -->
           <div id="strength-inputs" class="grid grid-cols-3 gap-2">
             <div>
               <label class="block text-[10px] font-semibold text-slate-500 mb-1">重量 (kg / 自重0)</label>
@@ -568,7 +553,7 @@
             <input type="text" id="workout-memo" placeholder="例：お尻にしっかり効いた、次回35kgに挑戦" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-700">
           </div>
 
-          <button onclick="addWorkoutRecord()" class="w-full bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">
+          <button type="button" onclick="addWorkoutRecord()" class="w-full bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">
             トレーニングを記録する
           </button>
         </div>
@@ -580,9 +565,7 @@
           <h3 class="text-sm font-bold text-slate-700">本日の運動履歴</h3>
           <span id="workout-list-total" class="text-xs font-bold text-orange-500">消費 0 kcal</span>
         </div>
-        <div id="workout-history-list" class="space-y-2.5">
-          <!-- JSで動的生成 -->
-        </div>
+        <div id="workout-history-list" class="space-y-2.5"></div>
       </div>
 
       <!-- 直近7日間の部位別トレーニング状況 -->
@@ -594,9 +577,7 @@
           </h3>
           <span class="text-[10px] text-slate-400">種目数 / セット数</span>
         </div>
-        <div id="weekly-part-summary" class="grid grid-cols-2 gap-2">
-          <!-- JSで動的生成 -->
-        </div>
+        <div id="weekly-part-summary" class="grid grid-cols-2 gap-2"></div>
       </div>
 
       <!-- 過去のトレーニング履歴（コピー機能付き） -->
@@ -605,9 +586,7 @@
           <h3 class="text-sm font-bold text-slate-700">過去の記録からワンタップ再記録</h3>
           <span class="text-[10px] text-slate-400">ジムメニュー再利用</span>
         </div>
-        <div id="past-workouts-list" class="space-y-2">
-          <!-- JSで動的生成 -->
-        </div>
+        <div id="past-workouts-list" class="space-y-2"></div>
       </div>
 
     </section>
@@ -639,10 +618,10 @@
           </div>
         </div>
         <div class="flex gap-2">
-          <button onclick="saveApiKeyOnly()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-xs py-2.5 rounded-xl shadow-xs transition">
+          <button type="button" onclick="saveApiKeyOnly()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-xs py-2.5 rounded-xl shadow-xs transition">
             APIキーを保存
           </button>
-          <button id="test-api-btn" onclick="testGeminiApiKey()" class="px-3.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-xs py-2.5 rounded-xl transition">
+          <button type="button" id="test-api-btn" onclick="testGeminiApiKey()" class="px-3.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-xs py-2.5 rounded-xl transition">
             接続テスト
           </button>
         </div>
@@ -682,7 +661,7 @@
           </div>
         </div>
 
-        <button onclick="saveSettings()" class="w-full bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">
+        <button type="button" onclick="saveSettings()" class="w-full bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-bold text-xs py-3 rounded-xl shadow-xs transition">
           目標設定を保存する
         </button>
       </div>
@@ -697,19 +676,19 @@
           記録データはお使いのブラウザ内（localStorage）に自動保存されます。
         </p>
         <div class="flex gap-2">
-          <button onclick="loadSampleData()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2.5 rounded-xl transition">
+          <button type="button" onclick="loadSampleData()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2.5 rounded-xl transition">
             サンプルデータを復元
           </button>
-          <button onclick="confirmClearAllData()" class="flex-1 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs py-2.5 rounded-xl transition">
+          <button type="button" onclick="confirmClearAllData()" class="flex-1 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs py-2.5 rounded-xl transition">
             全データを初期化
           </button>
         </div>
-        <!-- 初期化確認ボックス（confirm()代替） -->
+        <!-- 初期化確認ボックス -->
         <div id="clear-confirm-box" class="hidden bg-red-50 border border-red-200 rounded-xl p-3 space-y-2">
           <p class="text-xs font-bold text-red-700">本当にすべての記録データを削除しますか？</p>
           <div class="flex gap-2">
-            <button onclick="executeClearAllData()" class="flex-1 bg-red-600 text-white text-xs font-bold py-2 rounded-lg">削除する</button>
-            <button onclick="cancelClearAllData()" class="flex-1 bg-white text-slate-600 text-xs font-bold py-2 rounded-lg border border-slate-200">キャンセル</button>
+            <button type="button" onclick="executeClearAllData()" class="flex-1 bg-red-600 text-white text-xs font-bold py-2 rounded-lg">削除する</button>
+            <button type="button" onclick="cancelClearAllData()" class="flex-1 bg-white text-slate-600 text-xs font-bold py-2 rounded-lg border border-slate-200">キャンセル</button>
           </div>
         </div>
       </div>
@@ -721,19 +700,19 @@
   <!-- ボトムナビゲーションバー -->
   <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 z-40">
     <div class="grid grid-cols-4 gap-1">
-      <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-teal-600 bg-teal-50/70 transition">
+      <button type="button" onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-teal-600 bg-teal-50/70 transition">
         <i class="fa-solid fa-house text-base mb-0.5"></i>
         <span class="text-[10px] font-bold">ホーム</span>
       </button>
-      <button onclick="switchTab('meals')" id="nav-meals" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition">
+      <button type="button" onclick="switchTab('meals')" id="nav-meals" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition">
         <i class="fa-solid fa-utensils text-base mb-0.5"></i>
         <span class="text-[10px] font-bold">食事・AI解析</span>
       </button>
-      <button onclick="switchTab('workouts')" id="nav-workouts" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition">
+      <button type="button" onclick="switchTab('workouts')" id="nav-workouts" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition">
         <i class="fa-solid fa-dumbbell text-base mb-0.5"></i>
         <span class="text-[10px] font-bold">運動・筋トレ</span>
       </button>
-      <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition">
+      <button type="button" onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-600 transition">
         <i class="fa-solid fa-sliders text-base mb-0.5"></i>
         <span class="text-[10px] font-bold">目標・設定</span>
       </button>
@@ -746,7 +725,7 @@
     // 1. 状態管理・初期データ定義
     // ==========================================
     const STORAGE_KEY = "fitlog_ai_data_v1";
-    const apiKey = ""; // Gemini APIキー
+    const apiKey = "";
 
     let currentDateStr = getTodayStr();
     let selectedPhotoBase64 = null;
@@ -755,7 +734,7 @@
     let editingMealId = null;
     let lastAiItems = [];
 
-    // 手動入力サポート用：日本の定番食品・メニュー辞書（オフライン利用可）
+    // 手動入力サポート用：日本の定番食品・メニュー辞書
     const FOOD_DICTIONARY = [
       { name: "白米(150g)", calories: 234, protein: 3.8, fat: 0.5, carbs: 55.7 },
       { name: "玄米(150g)", calories: 228, protein: 4.2, fat: 1.5, carbs: 48.0 },
@@ -789,7 +768,6 @@
       { name: "カフェラテ無糖(1杯)", calories: 115, protein: 5.8, fat: 6.5, carbs: 8.5 }
     ];
 
-    // デフォルト状態
     const defaultData = {
       settings: {
         targetWeight: 48.0,
@@ -859,7 +837,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
       } catch (e) {
         console.error("保存エラー:", e);
-        showToast("保存容量の上限に達しました", "error");
+        showToast("保存できませんでした（ブラウザ設定を確認してください）", "error");
       }
     }
 
@@ -891,16 +869,22 @@
     function switchTab(tabName) {
       const tabs = ['home', 'meals', 'workouts', 'settings'];
       tabs.forEach(t => {
-        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const sectionEl = document.getElementById(`tab-${t}`);
+        if (sectionEl) sectionEl.classList.add('hidden');
         const btn = document.getElementById(`nav-${t}`);
-        btn.classList.remove('text-teal-600', 'bg-teal-50/70');
-        btn.classList.add('text-slate-400');
+        if (btn) {
+          btn.classList.remove('text-teal-600', 'bg-teal-50/70');
+          btn.classList.add('text-slate-400');
+        }
       });
 
-      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      const activeSection = document.getElementById(`tab-${tabName}`);
+      if (activeSection) activeSection.classList.remove('hidden');
       const activeBtn = document.getElementById(`nav-${tabName}`);
-      activeBtn.classList.remove('text-slate-400');
-      activeBtn.classList.add('text-teal-600', 'bg-teal-50/70');
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-400');
+        activeBtn.classList.add('text-teal-600', 'bg-teal-50/70');
+      }
 
       if (tabName === 'home') {
         renderDashboard();
@@ -928,6 +912,7 @@
     function updateDateLabel() {
       const today = getTodayStr();
       const labelEl = document.getElementById('current-date-label');
+      if (!labelEl) return;
       if (currentDateStr === today) {
         labelEl.textContent = "今日";
       } else if (currentDateStr === offsetDateStr(today, -1)) {
@@ -942,6 +927,7 @@
       const toast = document.getElementById("toast-message");
       const text = document.getElementById("toast-text");
       const icon = document.getElementById("toast-icon");
+      if (!toast || !text || !icon) return;
 
       text.textContent = msg;
       if (type === "error") {
@@ -1070,80 +1056,87 @@
     }
 
     function renderBodyChart(sortedMetrics) {
-      const ctx = document.getElementById("bodyChart").getContext("2d");
-      const recent = sortedMetrics.slice(-7);
+      if (typeof Chart === 'undefined') return;
+      try {
+        const canvas = document.getElementById("bodyChart");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const recent = sortedMetrics.slice(-7);
 
-      const labels = recent.map(m => {
-        const p = m.date.split('-');
-        return `${Number(p[1])}/${Number(p[2])}`;
-      });
-      const weights = recent.map(m => m.weight);
-      const bodyFats = recent.map(m => m.bodyFat);
+        const labels = recent.map(m => {
+          const p = m.date.split('-');
+          return `${Number(p[1])}/${Number(p[2])}`;
+        });
+        const weights = recent.map(m => m.weight);
+        const bodyFats = recent.map(m => m.bodyFat);
 
-      if (bodyChartInstance) {
-        bodyChartInstance.destroy();
-      }
+        if (bodyChartInstance) {
+          bodyChartInstance.destroy();
+        }
 
-      bodyChartInstance = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: labels.length ? labels : ['データなし'],
-          datasets: [
-            {
-              label: '体重 (kg)',
-              data: weights,
-              borderColor: '#0d9488',
-              backgroundColor: 'rgba(13, 148, 136, 0.12)',
-              borderWidth: 2.5,
-              pointRadius: 3.5,
-              pointBackgroundColor: '#0d9488',
-              tension: 0.3,
-              fill: true,
-              yAxisID: 'y'
-            },
-            {
-              label: '体脂肪率 (%)',
-              data: bodyFats,
-              borderColor: '#6366f1',
-              borderDash: [4, 4],
-              borderWidth: 2,
-              pointRadius: 3,
-              pointBackgroundColor: '#6366f1',
-              tension: 0.3,
-              yAxisID: 'y1'
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              display: true,
-              position: 'top',
-              labels: { boxWidth: 10, font: { size: 10 } }
-            }
+        bodyChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels.length ? labels : ['データなし'],
+            datasets: [
+              {
+                label: '体重 (kg)',
+                data: weights,
+                borderColor: '#0d9488',
+                backgroundColor: 'rgba(13, 148, 136, 0.12)',
+                borderWidth: 2.5,
+                pointRadius: 3.5,
+                pointBackgroundColor: '#0d9488',
+                tension: 0.3,
+                fill: true,
+                yAxisID: 'y'
+              },
+              {
+                label: '体脂肪率 (%)',
+                data: bodyFats,
+                borderColor: '#6366f1',
+                borderDash: [4, 4],
+                borderWidth: 2,
+                pointRadius: 3,
+                pointBackgroundColor: '#6366f1',
+                tension: 0.3,
+                yAxisID: 'y1'
+              }
+            ]
           },
-          scales: {
-            x: {
-              grid: { display: false },
-              ticks: { font: { size: 10 } }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: true,
+                position: 'top',
+                labels: { boxWidth: 10, font: { size: 10 } }
+              }
             },
-            y: {
-              type: 'linear',
-              position: 'left',
-              ticks: { font: { size: 10 } },
-              grid: { color: '#f1f5f9' }
-            },
-            y1: {
-              type: 'linear',
-              position: 'right',
-              ticks: { font: { size: 10 } },
-              grid: { drawOnChartArea: false }
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: { font: { size: 10 } }
+              },
+              y: {
+                type: 'linear',
+                position: 'left',
+                ticks: { font: { size: 10 } },
+                grid: { color: '#f1f5f9' }
+              },
+              y1: {
+                type: 'linear',
+                position: 'right',
+                ticks: { font: { size: 10 } },
+                grid: { drawOnChartArea: false }
+              }
             }
           }
-        }
-      });
+        });
+      } catch (chartErr) {
+        console.error("グラフ描画エラー:", chartErr);
+      }
     }
 
     // ==========================================
@@ -1189,7 +1182,6 @@
       document.getElementById("ai-error-box").classList.add("hidden");
       document.getElementById("ai-advice-box").classList.add("hidden");
 
-      // 高精細を保ちつつAPI送信に最適なサイズ（長辺最大1024px）へ最適化
       const reader = new FileReader();
       reader.onload = function(e) {
         const rawDataUrl = e.target.result;
@@ -1221,7 +1213,6 @@
             selectedPhotoBase64 = optimizedDataUrl.split(',')[1];
             document.getElementById("meal-photo-preview").src = optimizedDataUrl;
           } catch (canvasErr) {
-            // Canvas変換に失敗した場合は元の画像をそのまま使用
             selectedPhotoMimeType = file.type || "image/jpeg";
             selectedPhotoBase64 = rawDataUrl.split(',')[1];
             document.getElementById("meal-photo-preview").src = rawDataUrl;
@@ -1230,7 +1221,6 @@
           document.getElementById("photo-preview-container").classList.remove("hidden");
         };
         img.onerror = function() {
-          // ブラウザがプレビュー描画できない形式（一部HEIC等）でも元データを保持してAI送信を試みる
           selectedPhotoMimeType = file.type || "image/jpeg";
           selectedPhotoBase64 = rawDataUrl.split(',')[1];
           document.getElementById("meal-photo-preview").src = "https://placehold.co/600x400/e2e8f0/475569?text=Photo+Selected";
@@ -1262,7 +1252,6 @@
     }
 
     async function callGeminiWithFallback(activeKey, payload) {
-      // 最新の安定版モデルを優先し、利用不可時はフォールバック
       const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-flash-latest"];
       let lastError = null;
 
@@ -1278,7 +1267,6 @@
             const errJson = await response.json().catch(() => ({}));
             const apiMsg = errJson?.error?.message || `HTTP ${response.status}`;
             lastError = new Error(`[${model}] ${apiMsg}`);
-            // モデル未対応(404)や過負荷(503/429)なら次のモデルを試す
             if ([404, 429, 503].includes(response.status)) {
               continue;
             }
@@ -1288,9 +1276,8 @@
           return await response.json();
         } catch (err) {
           lastError = err;
-          // ネットワークエラー(TypeError: Failed to fetch等)はそのまま抜ける
           if (err instanceof TypeError) {
-            throw new Error("通信がブロックされたか、オフラインです（プレビュー環境によっては外部API通信が制限される場合があります）");
+            throw new Error("通信がブロックされたか、オフラインです");
           }
         }
       }
@@ -1357,7 +1344,6 @@
         const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
         if (!rawText) throw new Error("AIからの応答が空でした（画像が認識できなかった可能性があります）");
 
-        // JSON部分だけを安全に抽出してパース
         const jsonMatch = rawText.match(/\{[\s\S]*\}/);
         const cleanedJson = jsonMatch ? jsonMatch[0] : rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
         const resultData = JSON.parse(cleanedJson);
@@ -1368,7 +1354,6 @@
         document.getElementById("meal-fat").value = Number(resultData.fat || 0).toFixed(1);
         document.getElementById("meal-carbs").value = Number(resultData.carbs || 0).toFixed(1);
 
-        // 品目ごとの内訳を表示
         lastAiItems = Array.isArray(resultData.items) ? resultData.items : [];
         renderAiItemsBreakdown();
 
@@ -1418,7 +1403,6 @@
       const removed = lastAiItems.splice(index, 1)[0];
       renderAiItemsBreakdown();
 
-      // 残り品目から合計を再集計してフォームに反映
       if (lastAiItems.length > 0) {
         const sumCal = lastAiItems.reduce((s, it) => s + Number(it.calories || 0), 0);
         const sumP = lastAiItems.reduce((s, it) => s + Number(it.protein || 0), 0);
@@ -1461,7 +1445,7 @@
         return;
       }
 
-      container.innerHTML = filtered.map((f, i) => {
+      container.innerHTML = filtered.map((f) => {
         const dictIdx = FOOD_DICTIONARY.indexOf(f);
         return `
           <button type="button" onclick="applyFoodDictItem(${dictIdx})" class="shrink-0 bg-white hover:bg-teal-50 border border-slate-200 hover:border-teal-300 rounded-lg px-2.5 py-1.5 text-left transition active:scale-95">
@@ -1488,7 +1472,6 @@
       const currentF = Number(fEl.value) || 0;
       const currentC = Number(cEl.value) || 0;
 
-      // すでに入力があれば合算、空ならそのままセット
       nameEl.value = currentName ? `${currentName}＋${item.name}` : item.name;
       calEl.value = Math.round(currentCal + item.calories);
       pEl.value = (currentP + item.protein).toFixed(1);
@@ -1686,7 +1669,7 @@
       renderFoodDictResults();
       const presetContainer = document.getElementById("preset-meals-list");
       presetContainer.innerHTML = appState.presets.map(p => `
-        <button onclick="addPresetMeal('${p.id}')" class="shrink-0 bg-white hover:bg-teal-50 border border-slate-200 hover:border-teal-300 rounded-xl px-3 py-2 text-left transition shadow-2xs active:scale-95">
+        <button type="button" onclick="addPresetMeal('${p.id}')" class="shrink-0 bg-white hover:bg-teal-50 border border-slate-200 hover:border-teal-300 rounded-xl px-3 py-2 text-left transition shadow-2xs active:scale-95">
           <div class="text-xs font-bold text-slate-700">${p.name}</div>
           <div class="text-[10px] text-slate-400 mt-0.5">
             <span class="font-bold text-slate-600">${p.calories}kcal</span> ・ P <span class="text-teal-600 font-bold">${p.protein}g</span>
@@ -1719,10 +1702,10 @@
             </div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button onclick="editMealRecord('${m.id}')" title="内容を微調整・編集" class="w-8 h-8 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 flex items-center justify-center transition">
+            <button type="button" onclick="editMealRecord('${m.id}')" title="内容を微調整・編集" class="w-8 h-8 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 flex items-center justify-center transition">
               <i class="fa-solid fa-pen text-xs"></i>
             </button>
-            <button onclick="deleteMeal('${m.id}')" title="削除" class="w-8 h-8 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition">
+            <button type="button" onclick="deleteMeal('${m.id}')" title="削除" class="w-8 h-8 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition">
               <i class="fa-solid fa-trash-can text-xs"></i>
             </button>
           </div>
@@ -1773,7 +1756,6 @@
       const defaultPart = opt.getAttribute("data-part") || "全身・その他";
       const val = sel.value;
 
-      // ターゲット部位を自動セット
       selectWorkoutPart(defaultPart);
 
       const customBox = document.getElementById("custom-workout-name-box");
@@ -1823,7 +1805,6 @@
       if (cat === "hiit") {
         const hiitMet = parseFloat(document.getElementById("hiit-met-value").value) || 9.5;
         const durationMin = parseFloat(document.getElementById("workout-duration").value) || 15;
-        // HIIT消費カロリー + アフターバーン（EPOC）15%上乗せ補正
         const estimated = Math.round(hiitMet * userWeight * (durationMin / 60) * 1.05 * 1.15);
         document.getElementById("workout-calories").value = estimated;
       } else if (cat === "cardio") {
@@ -1831,7 +1812,6 @@
         const estimated = Math.round(met * userWeight * (durationMin / 60) * 1.05);
         document.getElementById("workout-calories").value = estimated;
       } else {
-        // 筋トレ：重量 × 回数 × セット数 + 自重基礎負荷から算出
         const loadWeight = parseFloat(document.getElementById("workout-weight").value) || 0;
         const reps = parseFloat(document.getElementById("workout-reps").value) || 0;
         const sets = parseFloat(document.getElementById("workout-sets").value) || 0;
@@ -1938,7 +1918,7 @@
                 </div>
                 ${w.memo ? `<p class="text-[10px] text-slate-400"><i class="fa-regular fa-comment-dots mr-1"></i>${w.memo}</p>` : ""}
               </div>
-              <button onclick="deleteWorkout('${w.id}')" class="w-8 h-8 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0">
+              <button type="button" onclick="deleteWorkout('${w.id}')" class="w-8 h-8 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 flex items-center justify-center transition shrink-0">
                 <i class="fa-solid fa-trash-can text-xs"></i>
               </button>
             </div>
@@ -1946,7 +1926,6 @@
         }).join("");
       }
 
-      // 直近7日間の鍛えた部位バランス描画
       const sevenDaysAgo = offsetDateStr(currentDateStr, -6);
       const recentWeekWorkouts = appState.workouts.filter(w => w.date >= sevenDaysAgo && w.date <= currentDateStr);
       const targetParts = ["脚・お尻", "背中", "胸", "肩・腕", "腹筋・体幹", "有酸素"];
@@ -1968,7 +1947,6 @@
         `;
       }).join("");
 
-      // 過去の履歴（重複排除して直近5件）
       const pastContainer = document.getElementById("past-workouts-list");
       const uniquePast = [];
       const seenTypes = new Set();
@@ -1998,7 +1976,7 @@
                 </div>
                 <div class="text-[10px] text-slate-400 mt-0.5">${spec}（-${w.calories}kcal）</div>
               </div>
-              <button onclick="copyPastWorkoutToToday('${w.id}')" class="bg-white hover:bg-teal-50 text-teal-600 border border-teal-200 text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition active:scale-95">
+              <button type="button" onclick="copyPastWorkoutToToday('${w.id}')" class="bg-white hover:bg-teal-50 text-teal-600 border border-teal-200 text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition active:scale-95">
                 + コピー記録
               </button>
             </div>
@@ -2058,7 +2036,6 @@
         return;
       }
 
-      // 入力中のキーも保存しておく
       appState.settings.geminiApiKey = keyVal;
       saveAppState();
       updateAiStatusUI();
@@ -2106,4 +2083,40 @@
       refreshAllViews();
       showToast("サンプルデータを復元しました");
     }
-// ... existing code ... -->
+
+    function confirmClearAllData() {
+      document.getElementById("clear-confirm-box").classList.remove("hidden");
+    }
+
+    function cancelClearAllData() {
+      document.getElementById("clear-confirm-box").classList.add("hidden");
+    }
+
+    function executeClearAllData() {
+      const keepApiKey = appState.settings.geminiApiKey || "";
+      appState = JSON.parse(JSON.stringify(defaultData));
+      appState.settings.geminiApiKey = keepApiKey;
+      saveAppState();
+      cancelClearAllData();
+      refreshAllViews();
+      showToast("記録データを初期化しました");
+    }
+
+    function refreshAllViews() {
+      renderDashboard();
+      renderMealsTab();
+      renderWorkoutsTab();
+      renderSettingsTab();
+    }
+
+    // ==========================================
+    // 7. 初期化実行
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
+      updateDateLabel();
+      handleWorkoutTypeChange();
+      refreshAllViews();
+    });
+  </script>
+</body>
+</html>
